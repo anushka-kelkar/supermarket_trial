@@ -1,0 +1,64 @@
+{% extends 'admin/base_admin.html' %}
+{% block title %}Admin Dashboard – SuperMart{% endblock %}
+
+{% block admin_content %}
+<h3 class="fw-bold mb-4">📊 Dashboard</h3>
+
+<!-- Stats -->
+<div class="row g-4 mb-5">
+  <div class="col-6 col-lg-3">
+    <div class="card border-0 rounded-4 p-4 text-center shadow-sm" style="background:#e8f5e9">
+      <div class="fs-2">📦</div>
+      <h3 class="fw-bold mt-2" style="color:var(--green)">{{ total_products }}</h3>
+      <div class="text-muted small fw-semibold">Total Products</div>
+    </div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="card border-0 rounded-4 p-4 text-center shadow-sm" style="background:#fff3e0">
+      <div class="fs-2">🛒</div>
+      <h3 class="fw-bold mt-2" style="color:var(--orange)">{{ total_orders }}</h3>
+      <div class="text-muted small fw-semibold">Total Orders</div>
+    </div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="card border-0 rounded-4 p-4 text-center shadow-sm" style="background:#e3f2fd">
+      <div class="fs-2">👥</div>
+      <h3 class="fw-bold mt-2" style="color:#1565c0">{{ total_users }}</h3>
+      <div class="text-muted small fw-semibold">Registered Users</div>
+    </div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="card border-0 rounded-4 p-4 text-center shadow-sm" style="background:#f3e5f5">
+      <div class="fs-2">💰</div>
+      <h3 class="fw-bold mt-2" style="color:#6a1b9a">${{ "%.2f"|format(revenue) }}</h3>
+      <div class="text-muted small fw-semibold">Total Revenue</div>
+    </div>
+  </div>
+</div>
+
+<!-- Recent Orders -->
+<div class="card border-0 shadow-sm rounded-4">
+  <div class="card-header bg-transparent border-0 pt-4 pb-0 d-flex justify-content-between align-items-center">
+    <h5 class="fw-bold">Recent Orders</h5>
+    <a href="{{ url_for('admin_orders') }}" class="btn btn-sm btn-outline-success">View All</a>
+  </div>
+  <div class="card-body">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle">
+        <thead><tr><th>#</th><th>Customer</th><th>Date</th><th>Total</th><th>Status</th></tr></thead>
+        <tbody>
+          {% for o in recent_orders %}
+          <tr>
+            <td><strong>#{{ o.id }}</strong></td>
+            <td>{{ o.customer.name }}</td>
+            <td>{{ o.created.strftime('%b %d, %Y') }}</td>
+            <td class="fw-bold text-success">${{ "%.2f"|format(o.total) }}</td>
+            <td><span class="badge badge-status-{{ o.status|lower }}">{{ o.status }}</span></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container-fluid">
+  <div class="row">
+    <!-- Sidebar -->
+    <div class="col-md-2 p-0 admin-sidebar">
+      <div class="text-center py-4">
+        <div class="fs-2">⚙️</div>
+        <div class="text-white fw-bold small">Admin Panel</div>
+      </div>
+      <nav class="nav flex-column">
+        <a class="nav-link {% if request.endpoint == 'admin_dashboard' %}active{% endif %}" href="{{ url_for('admin_dashboard') }}">
+          <i class="bi bi-speedometer2"></i> Dashboard
+        </a>
+        <a class="nav-link {% if 'product' in request.endpoint %}active{% endif %}" href="{{ url_for('admin_products') }}">
+          <i class="bi bi-box-seam"></i> Products
+        </a>
+        <a class="nav-link {% if 'order' in request.endpoint %}active{% endif %}" href="{{ url_for('admin_orders') }}">
+          <i class="bi bi-bag-check"></i> Orders
+        </a>
+        <hr style="border-color:rgba(255,255,255,.2); margin: 8px 16px"/>
+        <a class="nav-link" href="{{ url_for('index') }}">
+          <i class="bi bi-shop"></i> View Store
+        </a>
+        <a class="nav-link" href="{{ url_for('logout') }}">
+          <i class="bi bi-box-arrow-right"></i> Logout
+        </a>
+      </nav>
+    </div>
+    <!-- Main content -->
+    <div class="col-md-10 p-4">
+      {% block admin_content %}{% endblock %}
+    </div>
+  </div>
+</div>
+{% endblock %}

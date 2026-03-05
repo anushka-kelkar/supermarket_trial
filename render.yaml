@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: supermart
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn wsgi:app --workers 2 --bind 0.0.0.0:$PORT
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: supermart-db
+          property: connectionString
+
+databases:
+  - name: supermart-db
+    databaseName: supermarket_db
+    user: supermart_user
+    plan: free

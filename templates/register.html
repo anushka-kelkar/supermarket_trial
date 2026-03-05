@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}Register – SuperMart{% endblock %}
+
+{% block content %}
+<div class="container my-5 d-flex justify-content-center">
+  <div class="card border-0 shadow-sm rounded-4 p-4" style="width:100%;max-width:440px">
+    <div class="text-center mb-4">
+      <div class="fs-1">🌿</div>
+      <h3 class="fw-bold">Create Account</h3>
+      <p class="text-muted">Join SuperMart for fresh groceries</p>
+    </div>
+    <form method="POST">
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Full Name</label>
+        <input type="text" name="name" class="form-control form-control-lg" placeholder="John Smith" required/>
+      </div>
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Email</label>
+        <input type="email" name="email" class="form-control form-control-lg" placeholder="you@email.com" required/>
+      </div>
+      <div class="mb-4">
+        <label class="form-label fw-semibold">Password</label>
+        <input type="password" name="password" class="form-control form-control-lg" placeholder="Min. 8 characters" required/>
+      </div>
+      <button class="btn btn-green w-100 btn-lg">Create Account</button>
+    </form>
+    <p class="text-center mt-3 text-muted">Already have an account? <a href="{{ url_for('login') }}" class="text-success fw-bold">Log In</a></p>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% block title %}SuperMart – Fresh Groceries Online{% endblock %}
+
+{% block content %}
+<!-- Hero -->
+<section class="hero text-center">
+  <div class="container">
+    <h1 class="mb-3">Fresh. Fast. Delivered.</h1>
+    <p class="mb-4">Shop thousands of groceries and get them delivered to your doorstep.</p>
+    <a href="{{ url_for('shop') }}" class="btn btn-orange btn-lg px-5 py-3 fw-bold">
+      <i class="bi bi-bag-fill me-2"></i>Shop Now
+    </a>
+  </div>
+</section>
+
+<!-- Categories -->
+<section class="container my-5">
+  <h2 class="section-title mb-4">Shop by Category</h2>
+  <div class="d-flex flex-wrap gap-2">
+    {% for cat in categories %}
+    <a href="{{ url_for('shop', category=cat.id) }}" class="cat-pill">
+      {{ cat.icon }} {{ cat.name }}
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- Featured Products -->
+<section class="container mb-5">
+  <h2 class="section-title mb-4">🔥 Featured Products</h2>
+  <div class="row g-4">
+    {% for p in featured %}
+    <div class="col-6 col-md-4 col-lg-3">
+      <div class="card product-card h-100">
+        <img src="{{ p.image_url }}" class="card-img-top" alt="{{ p.name }}">
+        <div class="card-body d-flex flex-column">
+          <span class="badge-cat mb-1">{{ p.category.icon }} {{ p.category.name }}</span>
+          <h6 class="card-title fw-bold mt-1">{{ p.name }}</h6>
+          <p class="product-price mt-auto mb-2">${{ "%.2f"|format(p.price) }}</p>
+          <form method="POST" action="{{ url_for('add_to_cart', pid=p.id) }}">
+            <input type="hidden" name="qty" value="1"/>
+            <button class="btn btn-green w-100 btn-sm"><i class="bi bi-cart-plus me-1"></i>Add to Cart</button>
+          </form>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- Perks -->
+<section style="background: var(--green-pale); padding: 50px 0;">
+  <div class="container">
+    <div class="row g-4 text-center">
+      <div class="col-md-4">
+        <div class="fs-1">🚚</div>
+        <h5 class="fw-bold mt-2">Free Delivery</h5>
+        <p class="text-muted">On orders over $30</p>
+      </div>
+      <div class="col-md-4">
+        <div class="fs-1">🌱</div>
+        <h5 class="fw-bold mt-2">100% Fresh</h5>
+        <p class="text-muted">Farm-fresh products every day</p>
+      </div>
+      <div class="col-md-4">
+        <div class="fs-1">🔒</div>
+        <h5 class="fw-bold mt-2">Secure Checkout</h5>
+        <p class="text-muted">Safe & encrypted payments</p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
